@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inscription</title>
+</head>
+<body>
+
+<h2>Inscription à une formation</h2>
+
+<form method="POST" action="traitement.php">
+
+Nom : <input type="text" name="nom"><br><br>
+Prénom : <input type="text" name="prenom"><br><br>
+Email : <input type="email" name="email"><br><br>
+
+Formation :
+<select name="formation">
+    <option>Développement Web</option>
+    <option>Réseaux</option>
+    <option>Sécurité</option>
+    <option>Base de données</option>
+</select>
+
+<br><br>
+<input type="submit" value="S'inscrire">
+
+</form>
+
+</body>
+
+
+
+</html>
+
+
+<?php
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $nom = $_POST["nom"];
+    $prenom = $_POST["prenom"];
+    $email = $_POST["email"];
+    $formation = $_POST["formation"];
+
+    echo "<h2>Inscription confirmée</h2>";
+    echo "Bienvenue $prenom $nom <br>";
+    echo "Vous êtes inscrit à la formation $formation";
+}
+
+?>
